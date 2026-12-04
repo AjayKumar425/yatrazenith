@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import type { SanctuarySelectionDetail } from "@/components/Sanctuaries";
 import {
   ITINERARY_EVENT,
@@ -132,11 +131,6 @@ export default function JourneyPlanner() {
               </MaskReveal>
             </h2>
           </div>
-
-          <Link href="/menu" className={styles.menuShortcut}>
-            <span>Add Experiences from Menu</span>
-            <span aria-hidden="true">→</span>
-          </Link>
         </div>
 
         <div className={styles.grid}>

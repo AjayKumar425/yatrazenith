@@ -168,34 +168,6 @@
   justify-self: end;
   display: inline-flex;
   align-items: center;
-  gap: 1.25rem;
-
-  @media (max-width: 640px) {
-    gap: 0.5rem;
-  }
-}
-
-.navTextLink {
-  font-family: var(--font-mono-family);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.78;
-  transition: opacity 0.25s ease, color 0.25s ease;
-  white-space: nowrap;
-
-  &:hover {
-    opacity: 1;
-  }
-
-  @media (max-width: 780px) {
-    display: none;
-  }
-}
-
-.navTextLinkActive {
-  opacity: 1;
-  color: var(--color-accent, #8f6a42);
 }
 
 .cta {
@@ -220,20 +192,6 @@
   @media (max-width: 520px) {
     padding: 0.48rem 0.85rem;
     font-size: 0.62rem;
-  }
-}
-
-.ctaLong {
-  @media (max-width: 520px) {
-    display: none;
-  }
-}
-
-.ctaShort {
-  display: none;
-
-  @media (max-width: 520px) {
-    display: inline;
   }
 }
 
@@ -288,6 +246,8 @@
 
 .navLink {
   display: block;
+  width: 100%;
+  text-align: left;
   padding: clamp(0.75rem, 1.6vh, 1.15rem) 0;
   color: rgba(248, 248, 246, 0.78);
   text-decoration: none;
@@ -300,6 +260,12 @@
       transform: translateX(10px);
     }
   }
+}
+
+.navButton {
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .navLinkActive {

@@ -294,10 +294,6 @@ export default function Description({
                   </span>
                 </Link>
               </Rounded>
-              <Link href="/menu" className={styles.secondaryLink}>
-                <span>Browse Experiences Menu</span>
-                <span aria-hidden="true">→</span>
-              </Link>
             </div>
           </div>
         </div>

@@ -326,9 +326,9 @@ export default function Landing() {
               </Link>
             </Rounded>
 
-            <Rounded className={styles.btnGhost} backgroundColor="#f8f8f6">
-              <Link href="/menu" className={styles.btnLink}>
-                <span>Curated Menu</span>
+            <Rounded className={styles.btnGhost} backgroundColor="#f6f5f1">
+              <Link href="#plan" className={styles.btnLink}>
+                <span>Private Brief</span>
               </Link>
             </Rounded>
           </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import { openContactDrawer } from "@/components/ContactDrawer";
 import { navLinks, contactLinks, socialLinks } from "./data";
 import styles from "./style.module.scss";
 
@@ -164,21 +165,16 @@ export default function Header() {
         </Link>
 
         <div className={styles.actions}>
-          <Link
-            href="/menu"
-            className={`${styles.navTextLink} ${pathname === "/menu" ? styles.navTextLinkActive : ""}`}
-            onClick={() => setIsOpen(false)}
-          >
-            Menu
-          </Link>
-          <Link
-            href="/#plan"
+          <button
+            type="button"
             className={styles.cta}
-            onClick={() => setIsOpen(false)}
+            onClick={() => {
+              setIsOpen(false);
+              openContactDrawer();
+            }}
           >
-            <span className={styles.ctaLong}>Plan Journey</span>
-            <span className={styles.ctaShort}>Plan</span>
-          </Link>
+            Contact
+          </button>
         </div>
       </header>
 
@@ -192,19 +188,29 @@ export default function Header() {
         <div className={styles.overlayInner}>
           <div className={styles.overlayGrid}>
             <ul className={styles.navList}>
-              {navLinks.map((item) => {
-                const isActive =
-                  item.href === "/menu"
-                    ? pathname === "/menu"
-                    : item.href === "/contact"
-                    ? pathname === "/contact"
-                    : false;
-
-                return (
-                  <li key={item.num} className={styles.navItem}>
+              {navLinks.map((item) => (
+                <li key={item.num} className={styles.navItem}>
+                  {item.href === "/contact" ? (
+                    <button
+                      type="button"
+                      className={`${styles.navLink} ${styles.navButton}`}
+                      onClick={() => {
+                        setIsOpen(false);
+                        openContactDrawer();
+                      }}
+                    >
+                      <span className={styles.navMask}>
+                        <span className={styles.navRow} data-menu-reveal>
+                          <span className={styles.navNum}>{item.num}</span>
+                          <span className={styles.navLabel}>{item.label}</span>
+                          <span className={styles.navNote}>{item.note}</span>
+                        </span>
+                      </span>
+                    </button>
+                  ) : (
                     <Link
                       href={item.href}
-                      className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
+                      className={styles.navLink}
                       onClick={() => setIsOpen(false)}
                     >
                       <span className={styles.navMask}>
@@ -215,27 +221,27 @@ export default function Header() {
                         </span>
                       </span>
                     </Link>
-                  </li>
-                );
-              })}
+                  )}
+                </li>
+              ))}
             </ul>
 
             <aside className={styles.overlayAside} data-menu-aside>
               <div className={styles.asideCard}>
-                <span className={styles.asideEyebrow}>Curated Archive</span>
+                <span className={styles.asideEyebrow}>Private Sanctuaries</span>
                 <h3 className={styles.asideTitle}>
-                  Explore Sanctuaries, Guided Traverses &amp; Alpine Table
+                  Architectural Estates Across Garhwal, Ladakh &amp; Spiti
                 </h3>
                 <p className={styles.asideCopy}>
-                  Browse our complete seasonal menu of private Himalayan estates,
-                  naturalist-led expeditions, and thermal restoration rituals.
+                  Unhurried mountain residences paired with dedicated naturalists,
+                  thermal stone plunges, and bespoke seasonal passage.
                 </p>
                 <Link
-                  href="/menu"
+                  href="/#expeditions"
                   className={styles.asideLink}
                   onClick={() => setIsOpen(false)}
                 >
-                  <span>Open Experiences Menu</span>
+                  <span>Explore Sanctuaries</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>

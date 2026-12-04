@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { Draggable } from "gsap/Draggable";
@@ -434,10 +433,6 @@ export default function Sanctuaries() {
           </div>
 
           <div className={styles.bookingActions}>
-            <Link href="/menu" className={styles.menuLink}>
-              Full Menu →
-            </Link>
-
             <div className={styles.rate}>
               <strong>${activeSanctuary.nightlyRate}</strong>
               <span>Per Night · Private Buyout</span>

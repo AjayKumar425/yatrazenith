@@ -213,9 +213,6 @@ export default function Footer() {
                 <Link href="/#expeditions">Sanctuaries</Link>
               </li>
               <li>
-                <Link href="/menu">Curated Menu</Link>
-              </li>
-              <li>
                 <Link href="/#plan">Plan Journey</Link>
               </li>
             </ul>
@@ -234,7 +231,7 @@ export default function Footer() {
                 <Link href="/#expeditions">Spiti High Desert</Link>
               </li>
               <li>
-                <Link href="/menu">Full Experiences Menu</Link>
+                <Link href="/#plan">Custom Multi-Region</Link>
               </li>
             </ul>
           </div>

@@ -1,0 +1,100 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(12, 12, 13, 0.56);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100vw);
+  height: 100dvh;
+  background-color: #060607;
+  color: #f4f4f2;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 4px solid #ff5500;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(4.75rem, 8vw, 6.25rem) clamp(1.5rem, 4.5vw, 4rem)
+    clamp(2.25rem, 5vw, 3.5rem);
+  will-change: transform;
+
+  @media (max-width: 640px) {
+    justify-content: flex-start;
+    padding-top: 5rem;
+  }
+}
+
+.topBar {
+  position: absolute;
+  top: clamp(1.25rem, 2.8vw, 2rem);
+  right: clamp(1.5rem, 3.5vw, 2.75rem);
+  z-index: 4;
+}
+
+.closeBtn {
+  font-family: var(--font-mono-family);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4f4f2;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid rgba(244, 244, 242, 0.78);
+  transition: color 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    color: #ff5500;
+    border-bottom-color: #ff5500;
+  }
+}
+
+.watermark {
+  position: absolute;
+  top: clamp(0.9rem, 3vw, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-sans-family);
+  font-size: clamp(4rem, 9.5vw, 8.2rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.01) 88%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  z-index: 1;
+}
+
+.panelInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}

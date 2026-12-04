@@ -3,153 +3,35 @@
   width: 100%;
   background-color: #060607;
   color: #f4f4f2;
-  border-bottom: 4px solid #ff5500;
-}
-
-.splitShell {
-  display: grid;
-  grid-template-columns: minmax(0, 47%) minmax(0, 53%);
-  min-height: calc(100svh - 4px);
-  width: 100%;
-
-  @media (max-width: 960px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.mediaPanel {
-  position: relative;
-  min-height: calc(100svh - 4px);
   overflow: hidden;
-  background-color: #161817;
-
-  @media (max-width: 960px) {
-    min-height: 54svh;
-  }
-}
-
-.mediaWrap {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.mediaImg {
-  object-fit: cover;
-  object-position: center;
-}
-
-.mediaScrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 12, 11, 0.34) 0%,
-    rgba(10, 12, 11, 0.08) 40%,
-    rgba(10, 12, 11, 0.56) 76%,
-    rgba(10, 12, 11, 0.86) 100%
-  );
-}
-
-.mediaContent {
-  position: relative;
-  z-index: 2;
-  height: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(1.5rem, 3.2vw, 2.5rem);
-}
-
-.brandBadge {
-  width: fit-content;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 0.08rem;
-  color: #ffffff;
-  text-decoration: none;
-  transition: opacity 0.25s ease;
-
-  &:hover {
-    opacity: 0.8;
-  }
-}
-
-.brandSubTop {
-  font-family: var(--font-mono-family);
-  font-size: 0.5rem;
-  letter-spacing: 0.22em;
-  opacity: 0.85;
-}
-
-.brandMain {
-  font-family: var(--font-sans-family);
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1;
-}
-
-.brandTag {
-  display: inline-block;
-  margin-top: 0.22rem;
-  padding: 0.12rem 0.35rem;
-  background-color: #ffffff;
-  color: #141413;
-  font-family: var(--font-mono-family);
-  font-size: 0.46rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  width: fit-content;
-}
-
-.mediaQuote {
-  margin-top: auto;
-  text-align: center;
-  max-width: 44ch;
-  margin-inline: auto;
-  padding-bottom: clamp(0.5rem, 2vw, 1.25rem);
-}
-
-.quoteHeading {
-  font-family: var(--font-sans-family);
-  font-size: clamp(1.05rem, 1.55vw, 1.38rem);
-  font-weight: 500;
-  line-height: 1.38;
-  letter-spacing: -0.01em;
-  color: #ffffff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
-}
-
-.quoteSub {
-  margin-top: 0.65rem;
-  font-family: var(--font-mono-family);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.78);
+  justify-content: flex-end;
 }
 
 .formPanel {
   position: relative;
+  width: 100%;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   background-color: #060607;
-  padding: clamp(4.5rem, 8vw, 6.5rem) clamp(1.5rem, 6vw, 5.5rem)
+  border-bottom: 4px solid #ff5500;
+  padding: clamp(5rem, 8vw, 6.5rem) clamp(1.5rem, 6vw, 5.5rem)
     clamp(2.5rem, 5vw, 4rem);
   overflow: hidden;
+  will-change: transform;
 
-  @media (max-width: 960px) {
-    padding-top: 4rem;
-    padding-bottom: 3.5rem;
+  @media (max-width: 640px) {
+    justify-content: flex-start;
+    padding-top: 5rem;
   }
 }
 
 .topBar {
   position: absolute;
   top: clamp(1.25rem, 2.8vw, 2rem);
-  right: clamp(1.5rem, 3.2vw, 2.5rem);
+  right: clamp(1.5rem, 3.5vw, 2.75rem);
   z-index: 4;
 }
 

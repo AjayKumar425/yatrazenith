@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import ContactDrawer from "@/components/ContactDrawer";
 
 const editorial = localFont({
   variable: "--font-serif",
@@ -52,6 +53,7 @@ export default function RootLayout({
     >
       <body>
         <Header />
+        <ContactDrawer />
         {children}
       </body>
     </html>
