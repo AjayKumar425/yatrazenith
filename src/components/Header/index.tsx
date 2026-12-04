@@ -117,6 +117,10 @@ export default function Header() {
   const useLightSurface = (!isHome || isScrolled) && !isOpen;
   const isBarRevealed = !isHome || hasRevealed;
 
+  if (pathname === "/contact") {
+    return null;
+  }
+
   return (
     <>
       <header
