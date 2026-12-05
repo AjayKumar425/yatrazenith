@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import Rounded from "@/ui/Rounded";
 import { openContactDrawer } from "@/components/ContactDrawer";
 import { navLinks, contactLinks, socialLinks } from "./data";
 import styles from "./style.module.scss";
@@ -165,16 +166,21 @@ export default function Header() {
         </Link>
 
         <div className={styles.actions}>
-          <button
-            type="button"
+          <Rounded
             className={styles.cta}
-            onClick={() => {
-              setIsOpen(false);
-              openContactDrawer();
-            }}
+            backgroundColor={useLightSurface ? "#141413" : "#c49a6c"}
           >
-            Contact
-          </button>
+            <button
+              type="button"
+              className={styles.ctaInner}
+              onClick={() => {
+                setIsOpen(false);
+                openContactDrawer();
+              }}
+            >
+              <span>Contact</span>
+            </button>
+          </Rounded>
         </div>
       </header>
 
