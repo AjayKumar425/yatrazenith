@@ -122,11 +122,8 @@ export default function JourneyPlanner() {
         <div className={styles.topRule} aria-hidden="true" />
         <div className={styles.headerRow}>
           <div>
-            <MaskReveal className={styles.eyebrow}>
-              04 / Private Atelier
-            </MaskReveal>
             <h2 className={styles.heading}>
-              <MaskReveal delay={0.08}>
+              <MaskReveal delay={0.06}>
                 Compose Your <em>Journey Brief</em>
               </MaskReveal>
             </h2>

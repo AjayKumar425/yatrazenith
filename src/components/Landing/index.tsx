@@ -16,7 +16,6 @@ export default function Landing() {
   const mediaInnerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const metaRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const dividerRef = useRef<HTMLDivElement>(null);
   const leadRef = useRef<HTMLParagraphElement>(null);
@@ -99,7 +98,6 @@ export default function Landing() {
       if (prefersReducedMotion) {
         gsap.set(
           [
-            metaRef.current,
             titleRef.current,
             leadRef.current,
             buttonsRef.current,
@@ -114,7 +112,6 @@ export default function Landing() {
       gsap.set(videoRef.current, { scale: 1.1 });
       gsap.set(
         [
-          metaRef.current,
           titleRef.current,
           leadRef.current,
           buttonsRef.current,
@@ -177,12 +174,6 @@ export default function Landing() {
             0
           )
           .fromTo(
-            metaRef.current,
-            { y: 16, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.95 },
-            0.16
-          )
-          .fromTo(
             titleSplit.lines,
             { yPercent: 112 },
             {
@@ -190,7 +181,7 @@ export default function Landing() {
               duration: 1.25,
               stagger: 0.1,
             },
-            0.2
+            0.16
           )
           .to(
             dividerRef.current,
@@ -295,14 +286,6 @@ export default function Landing() {
       <div className={styles.vignette} aria-hidden="true" />
 
       <div ref={innerRef} className={styles.inner}>
-        <div ref={metaRef} className={styles.meta}>
-          <span className={styles.metaItem}>
-            <span className={styles.metaDot} aria-hidden="true" />
-            Expeditions &amp; Retreat — Himalayas
-          </span>
-          <span>Private Travel Atelier · Uttarakhand</span>
-        </div>
-
         <h1 ref={titleRef} className={styles.title}>
           Journeys Above <em>the Ordinary</em>
         </h1>

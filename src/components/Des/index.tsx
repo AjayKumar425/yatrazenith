@@ -8,14 +8,11 @@ import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Rounded from "@/ui/Rounded";
-import MaskReveal from "@/ui/MaskReveal";
 import styles from "./style.module.scss";
 
 gsap.registerPlugin(useGSAP, SplitText, ScrollTrigger);
 
 export interface DescriptionProps {
-  eyebrow?: string;
-  coordinates?: string;
   imageSrc?: string;
   imageAlt?: string;
   ctaLabel?: string;
@@ -23,8 +20,6 @@ export interface DescriptionProps {
 }
 
 export default function Description({
-  eyebrow = "01 / Philosophy",
-  coordinates = "Garhwal & Kumaon · 1,400M — 4,800M",
   imageSrc = "/images/sanctuary-terrace.jpg",
   imageAlt = "Quiet Himalayan stone sanctuary overlooking misty mountain ridges",
   ctaLabel = "Our Approach",
@@ -218,12 +213,6 @@ export default function Description({
       aria-labelledby="philosophy-heading"
     >
       <div className={styles.inner}>
-        <div className={styles.metaRow}>
-          <MaskReveal className={styles.eyebrow}>{eyebrow}</MaskReveal>
-          <MaskReveal delay={0.08} className={styles.coords}>
-            {coordinates}
-          </MaskReveal>
-        </div>
         <div ref={topRuleRef} className={styles.topRule} aria-hidden="true" />
 
         <h2

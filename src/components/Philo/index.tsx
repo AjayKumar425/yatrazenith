@@ -8,12 +8,9 @@ export default function Philo() {
     <section className={styles.philo} aria-labelledby="philo-heading">
       <div className={styles.container}>
         <div className={styles.headingCol}>
-          <MaskReveal className={styles.eyebrow}>
-            02 / Guiding Principle
-          </MaskReveal>
           <h2 id="philo-heading" className={styles.heading}>
-            <MaskReveal delay={0.08}>Travel well.</MaskReveal>
-            <MaskReveal delay={0.18}>
+            <MaskReveal delay={0.05}>Travel well.</MaskReveal>
+            <MaskReveal delay={0.14}>
               <em>Go deeper.</em>
             </MaskReveal>
           </h2>
