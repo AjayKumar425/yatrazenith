@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import FormIndex from "@/app/contact/components";
+import Curve from "./Curve";
 import styles from "./style.module.scss";
 
 export const CONTACT_OPEN_EVENT = "yatra-open-contact";
@@ -55,7 +56,7 @@ export default function ContactDrawer() {
         pointerEvents: isOpen ? "auto" : "none",
       });
       gsap.set(backdrop, { autoAlpha: isOpen ? 1 : 0 });
-      gsap.set(panel, { xPercent: isOpen ? 0 : 100 });
+      gsap.set(panel, { xPercent: isOpen ? 0 : 100, x: isOpen ? 0 : 100 });
       return () => {
         document.body.style.overflow = "";
       };
@@ -67,7 +68,7 @@ export default function ContactDrawer() {
       if (!isOpen) {
         gsap.set(root, { visibility: "hidden", pointerEvents: "none" });
         gsap.set(backdrop, { autoAlpha: 0 });
-        gsap.set(panel, { xPercent: 100 });
+        gsap.set(panel, { xPercent: 100, x: 100 });
         return () => {
           document.body.style.overflow = "";
         };
@@ -82,12 +83,12 @@ export default function ContactDrawer() {
       tl.fromTo(
         backdrop,
         { autoAlpha: 0 },
-        { autoAlpha: 1, duration: 0.45, ease: "power2.out" },
+        { autoAlpha: 1, duration: 0.48, ease: "power2.out" },
         0
       ).fromTo(
         panel,
-        { xPercent: 100 },
-        { xPercent: 0, duration: 0.72, ease: "expo.out" },
+        { xPercent: 100, x: 100 },
+        { xPercent: 0, x: 0, duration: 0.85, ease: "expo.out" },
         0
       );
 
@@ -96,7 +97,7 @@ export default function ContactDrawer() {
           watermark,
           { y: 18, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out" },
-          0.16
+          0.18
         );
       }
     } else {
@@ -107,12 +108,12 @@ export default function ContactDrawer() {
       });
       tl.to(
         panel,
-        { xPercent: 100, duration: 0.52, ease: "expo.inOut" },
+        { xPercent: 100, x: 100, duration: 0.68, ease: "expo.inOut" },
         0
       ).to(
         backdrop,
-        { autoAlpha: 0, duration: 0.4, ease: "power2.in" },
-        0.06
+        { autoAlpha: 0, duration: 0.45, ease: "power2.in" },
+        0.1
       );
     }
 
@@ -123,11 +124,7 @@ export default function ContactDrawer() {
   }, [isOpen]);
 
   return (
-    <div
-      ref={rootRef}
-      className={styles.root}
-      aria-hidden={!isOpen}
-    >
+    <div ref={rootRef} className={styles.root} aria-hidden={!isOpen}>
       <div
         ref={backdropRef}
         className={styles.backdrop}
@@ -141,24 +138,31 @@ export default function ContactDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Contact Yatra Zenith"
-        data-lenis-prevent
       >
-        <div className={styles.topBar}>
-          <button
-            type="button"
-            className={styles.closeBtn}
-            onClick={() => setIsOpen(false)}
+        <Curve isOpen={isOpen} />
+
+        <div className={styles.panelScroll} data-lenis-prevent>
+          <div className={styles.topBar}>
+            <button
+              type="button"
+              className={styles.closeBtn}
+              onClick={() => setIsOpen(false)}
+            >
+              CLOSE
+            </button>
+          </div>
+
+          <div
+            ref={watermarkRef}
+            className={styles.watermark}
+            aria-hidden="true"
           >
-            CLOSE
-          </button>
-        </div>
+            CONTACT
+          </div>
 
-        <div ref={watermarkRef} className={styles.watermark} aria-hidden="true">
-          CONTACT
-        </div>
-
-        <div className={styles.panelInner}>
-          <FormIndex />
+          <div className={styles.panelInner}>
+            <FormIndex />
+          </div>
         </div>
       </aside>
     </div>

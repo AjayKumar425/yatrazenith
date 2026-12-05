@@ -6,12 +6,13 @@
   pointer-events: none;
   display: flex;
   justify-content: flex-end;
+  overflow: hidden;
 }
 
 .backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(12, 12, 13, 0.56);
+  background-color: rgba(12, 12, 13, 0.54);
   backdrop-filter: blur(6px);
   opacity: 0;
 }
@@ -23,16 +24,22 @@
   height: 100dvh;
   background-color: #060607;
   color: #f4f4f2;
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 4px solid #ff5500;
+  overflow: visible;
+  will-change: transform;
+}
+
+.panelScroll {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
+  box-shadow: inset 0 -4px 0 #ff5500;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: clamp(4.75rem, 8vw, 6.25rem) clamp(1.5rem, 4.5vw, 4rem)
     clamp(2.25rem, 5vw, 3.5rem);
-  will-change: transform;
 
   @media (max-width: 640px) {
     justify-content: flex-start;
