@@ -11,8 +11,7 @@ gsap.registerPlugin(useGSAP);
 
 const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://instagram.com" },
-  { label: "YouTube", href: "https://youtube.com" },
-  { label: "LinkedIn", href: "https://linkedin.com" },
+  { label: "Facebook", href: "https://facebook.com" },
 ];
 
 export default function ContactFooter() {

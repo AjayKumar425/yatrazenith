@@ -27,5 +27,5 @@ export const menuContactLinks: MenuFooterLink[] = [
 
 export const menuSocialLinks: MenuFooterLink[] = [
   { label: "Instagram ↗", href: "https://instagram.com", external: true },
-  { label: "LinkedIn ↗", href: "https://linkedin.com", external: true },
+  { label: "Facebook ↗", href: "https://facebook.com", external: true },
 ];

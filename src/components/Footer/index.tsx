@@ -44,6 +44,7 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
       },
       { label: "+91 98765 43210", href: "tel:+919876543210" },
       { label: "Instagram ↗", href: "https://instagram.com", external: true },
+      { label: "Facebook ↗", href: "https://facebook.com", external: true },
     ],
   },
 ];
