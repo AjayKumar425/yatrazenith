@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import FormIndex from "@/app/contact/components";
+import ContactFooter from "@/app/contact/components/Footer";
 import Curve from "./Curve";
 import styles from "./style.module.scss";
 
@@ -162,6 +163,7 @@ export default function ContactDrawer() {
 
           <div className={styles.panelInner}>
             <FormIndex />
+            <ContactFooter />
           </div>
         </div>
       </aside>

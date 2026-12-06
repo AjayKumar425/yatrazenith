@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import FormIndex from "./components";
+import ContactFooter from "./components/Footer";
 import styles from "./style.module.scss";
 
 gsap.registerPlugin(useGSAP);
@@ -72,6 +73,7 @@ export default function ContactPage() {
 
         <div className={styles.formInner}>
           <FormIndex />
+          <ContactFooter />
         </div>
       </section>
     </main>

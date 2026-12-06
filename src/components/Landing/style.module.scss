@@ -145,38 +145,15 @@
   align-items: center;
   gap: 0.85rem;
 
-  .btnPrimary,
   .btnGhost {
     padding: 0;
     border-radius: 999px;
-    transition: border-color 0.35s ease;
-  }
-
-  .btnPrimary {
-    background-color: var(--color-white, #f8f8f6);
-    --rounded-border: var(--color-white, #f8f8f6);
-    --rounded-color: #141414;
-    --rounded-hover-color: #141414;
-
-    .btnLink {
-      font-weight: 600;
-    }
-
-    &:hover {
-      border-color: var(--color-accent-light, #c49a6c);
-
-      .arrow {
-        transform: translateX(4px);
-      }
-    }
-  }
-
-  .btnGhost {
     background-color: rgba(17, 17, 18, 0.36);
     backdrop-filter: blur(8px);
     --rounded-border: rgba(248, 248, 246, 0.42);
     --rounded-color: var(--color-white, #f8f8f6);
     --rounded-hover-color: #141414;
+    transition: border-color 0.35s ease;
 
     &:hover {
       border-color: var(--color-white, #f8f8f6);
@@ -198,11 +175,6 @@
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.arrow {
-  display: inline-block;
-  transition: transform 0.35s var(--ease-editorial);
 }
 
 .scrollCue {

@@ -300,18 +300,9 @@ export default function Landing() {
           </p>
 
           <div ref={buttonsRef} className={styles.buttons}>
-            <Rounded className={styles.btnPrimary} backgroundColor="#c49a6c">
-              <Link href="#expeditions" className={styles.btnLink}>
-                <span>Explore Sanctuaries</span>
-                <span className={styles.arrow} aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </Rounded>
-
             <Rounded className={styles.btnGhost} backgroundColor="#f6f5f1">
-              <Link href="#plan" className={styles.btnLink}>
-                <span>Private Brief</span>
+              <Link href="/contact" className={styles.btnLink}>
+                <span>Get in Touch</span>
               </Link>
             </Rounded>
           </div>
