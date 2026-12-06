@@ -22,17 +22,17 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
   {
     title: "Sanctuary",
     items: [
-      { label: "Overview", href: "/#top" },
-      { label: "Philosophy", href: "/#philosophy" },
-      { label: "Residences", href: "/#expeditions" },
+      { label: "Home", href: "/#top" },
+      { label: "About Us", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Regions",
     items: [
-      { label: "Garhwal Ridge", href: "/#expeditions" },
-      { label: "Ladakh Valley", href: "/#expeditions" },
-      { label: "Spiti Desert", href: "/#expeditions" },
+      { label: "Garhwal Ridge", href: "/contact" },
+      { label: "Ladakh Valley", href: "/contact" },
+      { label: "Spiti Desert", href: "/contact" },
     ],
   },
   {
