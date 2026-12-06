@@ -15,9 +15,9 @@
   --color-white-rgb: 246, 245, 241;
   --color-sand: #eceae4;
 
-  --color-accent: #8a653e;
-  --color-accent-light: #c49a6c;
-  --color-accent-rgb: 138, 101, 62;
+  --color-accent: #141413;
+  --color-accent-light: #f6f5f1;
+  --color-accent-rgb: 20, 20, 19;
 
   --color-stone-100: #eceae4;
   --color-stone-200: #dbd8cf;
@@ -100,7 +100,7 @@ html.lenis body {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--color-accent);
+  outline: 1.5px solid currentColor;
   outline-offset: 3px;
 }
 

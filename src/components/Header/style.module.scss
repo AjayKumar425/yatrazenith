@@ -185,7 +185,7 @@
   transition: border-color 0.35s ease;
 
   &:hover {
-    border-color: var(--color-accent-light, #c49a6c);
+    border-color: #f6f5f1;
   }
 }
 
@@ -207,7 +207,7 @@
   --rounded-hover-color: #141413;
 
   &:hover {
-    border-color: var(--color-accent-light, #c49a6c);
+    border-color: #f6f5f1;
   }
 }
 

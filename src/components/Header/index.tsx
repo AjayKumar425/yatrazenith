@@ -113,7 +113,7 @@ export default function Header() {
         <div className={styles.actions}>
           <Rounded
             className={styles.cta}
-            backgroundColor={useLightSurface ? "#141413" : "#c49a6c"}
+            backgroundColor={useLightSurface ? "#141413" : "#f6f5f1"}
           >
             <button
               type="button"

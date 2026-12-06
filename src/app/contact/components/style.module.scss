@@ -63,7 +63,7 @@
 }
 
 .req {
-  color: #ff5500;
+  color: rgba(244, 244, 242, 0.65);
 }
 
 .input,
@@ -86,7 +86,7 @@
 
   &:focus {
     background-color: #2e2e31;
-    border-color: rgba(255, 85, 0, 0.72);
+    border-color: rgba(244, 244, 242, 0.58);
   }
 }
 
@@ -118,16 +118,16 @@
 }
 
 .optionActive {
-  background-color: rgba(255, 85, 0, 0.14);
-  border-color: #ff5500;
-  color: #ffffff;
+  background-color: #f4f4f2;
+  border-color: #f4f4f2;
+  color: #060607;
 }
 
 .errorText {
   font-family: var(--font-mono-family);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: #ff7733;
+  color: #f87171;
 }
 
 .actionsRow {
@@ -165,8 +165,8 @@
   gap: 0.45rem;
   padding: 0.92rem 1.5rem;
   border-radius: 6px;
-  background-color: #ff5500;
-  color: #ffffff;
+  background-color: #f4f4f2;
+  color: #060607;
   font-family: var(--font-mono-family);
   font-size: 0.76rem;
   font-weight: 600;
@@ -175,7 +175,7 @@
   transition: background-color 0.25s ease, transform 0.2s ease;
 
   &:hover:not(:disabled) {
-    background-color: #ff6a1a;
+    background-color: #ffffff;
   }
 
   &:active:not(:disabled) {
@@ -201,7 +201,7 @@
     transition: color 0.2s ease;
 
     &:hover {
-      color: #ff5500;
+      color: #ffffff;
     }
   }
 }

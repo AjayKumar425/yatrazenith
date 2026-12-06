@@ -56,10 +56,6 @@
   }
 }
 
-.navItemActive .navLink {
-  color: #ffffff;
-}
-
 .navLink {
   display: block;
   width: 100%;
@@ -72,6 +68,10 @@
   &:hover,
   &:focus-visible {
     color: #ffffff;
+
+    .navNum {
+      color: rgba(248, 248, 246, 0.85);
+    }
   }
 }
 
@@ -90,13 +90,13 @@
 
 .navRow {
   display: grid;
-  grid-template-columns: 2.5rem 1fr auto;
+  grid-template-columns: 2.5rem 1fr;
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
   will-change: transform;
 
   @media (max-width: 560px) {
-    grid-template-columns: 2rem 1fr auto;
+    grid-template-columns: 2rem 1fr;
     gap: 0.85rem;
   }
 }
@@ -105,7 +105,8 @@
   font-family: var(--font-mono-family);
   font-size: 0.72rem;
   letter-spacing: 0.18em;
-  color: var(--color-accent-light, #c49a6c);
+  color: rgba(248, 248, 246, 0.48);
+  transition: color 0.25s ease;
 }
 
 .navLabel {
@@ -114,19 +115,4 @@
   font-weight: 200;
   line-height: 1.06;
   letter-spacing: -0.02em;
-}
-
-.navIndicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent-light, #c49a6c);
-  opacity: 0;
-  transform: scale(0.5);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.navIndicatorActive {
-  opacity: 1;
-  transform: scale(1);
 }

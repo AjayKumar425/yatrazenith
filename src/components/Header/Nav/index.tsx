@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import PerspectiveText from "@/ui/PerspectiveText";
 import { navLinks, type MenuNavItem } from "../data";
@@ -23,7 +22,6 @@ export default function HeaderNav({
   onClose,
   onOpenContact,
 }: HeaderNavProps) {
-  const pathname = usePathname();
   const overlayRef = useRef<HTMLElement>(null);
   const hasInteractedRef = useRef(false);
 
@@ -130,9 +128,6 @@ export default function HeaderNav({
 
           <ul className={styles.navList}>
             {navLinks.map((item) => {
-              const isActive =
-                item.action !== "contact" && pathname === item.href;
-
               const rowContent = (
                 <span className={styles.navMask}>
                   <span className={styles.navRow} data-menu-reveal>
@@ -140,23 +135,12 @@ export default function HeaderNav({
                     <span className={styles.navLabel}>
                       <PerspectiveText label={item.label} />
                     </span>
-                    <span
-                      className={`${styles.navIndicator} ${
-                        isActive ? styles.navIndicatorActive : ""
-                      }`}
-                      aria-hidden="true"
-                    />
                   </span>
                 </span>
               );
 
               return (
-                <li
-                  key={item.num}
-                  className={`${styles.navItem} ${
-                    isActive ? styles.navItemActive : ""
-                  }`}
-                >
+                <li key={item.num} className={styles.navItem}>
                   {item.action === "contact" ? (
                     <button
                       type="button"
