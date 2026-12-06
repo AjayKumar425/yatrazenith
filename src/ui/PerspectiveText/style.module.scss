@@ -1,0 +1,79 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  perspective: 650px;
+}
+
+.perspectiveText {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.face {
+  display: block;
+  pointer-events: none;
+  transition:
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+
+  &:nth-of-type(1) {
+    transform-origin: top center;
+  }
+
+  &:nth-of-type(2) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    transform-origin: bottom center;
+    transform: rotateX(-90deg) translateY(50%);
+    opacity: 0;
+  }
+}
+
+.wrapper:hover .perspectiveText,
+:global(a:hover) .perspectiveText,
+:global(a:focus-visible) .perspectiveText,
+:global(button:hover) .perspectiveText,
+:global(button:focus-visible) .perspectiveText {
+  transform: rotateX(90deg);
+
+  .face:nth-of-type(1) {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  .face:nth-of-type(2) {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perspectiveText,
+  .face {
+    transition: none;
+  }
+
+  .wrapper:hover .perspectiveText,
+  :global(a:hover) .perspectiveText,
+  :global(a:focus-visible) .perspectiveText,
+  :global(button:hover) .perspectiveText,
+  :global(button:focus-visible) .perspectiveText {
+    transform: none;
+
+    .face:nth-of-type(1) {
+      transform: none;
+      opacity: 1;
+    }
+
+    .face:nth-of-type(2) {
+      opacity: 0;
+    }
+  }
+}

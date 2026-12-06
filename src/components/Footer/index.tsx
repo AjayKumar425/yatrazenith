@@ -6,10 +6,47 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Rounded from "@/ui/Rounded";
 import MaskReveal from "@/ui/MaskReveal";
+import PerspectiveText from "@/ui/PerspectiveText";
 import { openContactDrawer } from "@/components/ContactDrawer";
 import styles from "./style.module.scss";
 
 gsap.registerPlugin(useGSAP);
+
+interface FooterLinkItem {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
+  {
+    title: "Sanctuary",
+    items: [
+      { label: "Overview", href: "/#top" },
+      { label: "Philosophy", href: "/#philosophy" },
+      { label: "Residences", href: "/#expeditions" },
+    ],
+  },
+  {
+    title: "Regions",
+    items: [
+      { label: "Garhwal Ridge", href: "/#expeditions" },
+      { label: "Ladakh Valley", href: "/#expeditions" },
+      { label: "Spiti Desert", href: "/#expeditions" },
+    ],
+  },
+  {
+    title: "Contact",
+    items: [
+      {
+        label: "concierge@yatrazenith.com",
+        href: "mailto:concierge@yatrazenith.com",
+      },
+      { label: "+91 98765 43210", href: "tel:+919876543210" },
+      { label: "Instagram ↗", href: "https://instagram.com", external: true },
+    ],
+  },
+];
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
@@ -122,58 +159,37 @@ export default function Footer() {
           </div>
 
           <div className={styles.navCols}>
-            <div data-footer-col>
-              <div className={styles.colTitle}>Sanctuary</div>
-              <ul className={styles.list}>
-                <li>
-                  <Link href="/#top">Overview</Link>
-                </li>
-                <li>
-                  <Link href="/#philosophy">Philosophy</Link>
-                </li>
-                <li>
-                  <Link href="/#expeditions">Residences</Link>
-                </li>
-              </ul>
-            </div>
+            {FOOTER_COLUMNS.map((col) => (
+              <div key={col.title} data-footer-col>
+                <div className={styles.colTitle}>{col.title}</div>
+                <ul className={styles.list}>
+                  {col.items.map((item) => {
+                    const isNativeAnchor =
+                      item.external ||
+                      item.href.startsWith("mailto:") ||
+                      item.href.startsWith("tel:");
 
-            <div data-footer-col>
-              <div className={styles.colTitle}>Regions</div>
-              <ul className={styles.list}>
-                <li>
-                  <Link href="/#expeditions">Garhwal Ridge</Link>
-                </li>
-                <li>
-                  <Link href="/#expeditions">Ladakh Valley</Link>
-                </li>
-                <li>
-                  <Link href="/#expeditions">Spiti Desert</Link>
-                </li>
-              </ul>
-            </div>
-
-            <div data-footer-col>
-              <div className={styles.colTitle}>Contact</div>
-              <ul className={styles.list}>
-                <li>
-                  <a href="mailto:concierge@yatrazenith.com">
-                    concierge@yatrazenith.com
-                  </a>
-                </li>
-                <li>
-                  <a href="tel:+919876543210">+91 98765 43210</a>
-                </li>
-                <li>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Instagram ↗
-                  </a>
-                </li>
-              </ul>
-            </div>
+                    return (
+                      <li key={item.label}>
+                        {isNativeAnchor ? (
+                          <a
+                            href={item.href}
+                            target={item.external ? "_blank" : undefined}
+                            rel={item.external ? "noreferrer" : undefined}
+                          >
+                            <PerspectiveText label={item.label} />
+                          </a>
+                        ) : (
+                          <Link href={item.href}>
+                            <PerspectiveText label={item.label} />
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </div>

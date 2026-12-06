@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Rounded from "@/ui/Rounded";
+import PerspectiveText from "@/ui/PerspectiveText";
 import styles from "./style.module.scss";
 
 gsap.registerPlugin(useGSAP);
@@ -77,7 +78,7 @@ export default function ContactFooter() {
                 rel="noreferrer"
                 className={styles.socialLink}
               >
-                <span>{item.label}</span>
+                <PerspectiveText label={item.label} />
                 <span className={styles.socialArrow} aria-hidden="true">
                   ↗
                 </span>

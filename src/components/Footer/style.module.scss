@@ -132,13 +132,15 @@
   a {
     color: inherit;
     text-decoration: none;
-    display: inline-block;
-    transition: color 0.25s ease, transform 0.35s var(--ease-editorial);
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    transition: color 0.25s ease;
     word-break: break-word;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: #ffffff;
-      transform: translateX(4px);
     }
   }
 }
