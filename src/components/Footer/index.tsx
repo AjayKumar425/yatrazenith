@@ -24,9 +24,9 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
   {
     title: "Regions",
     items: [
-      { label: "Garhwal Ridge", href: "/contact" },
-      { label: "Ladakh Valley", href: "/contact" },
-      { label: "Spiti Desert", href: "/contact" },
+      { label: "Himachal", href: "/#destinations" },
+      { label: "Uttarakhand", href: "/#destinations" },
+      { label: "Nepal", href: "/#destinations" },
     ],
   },
   {

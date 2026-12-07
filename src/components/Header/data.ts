@@ -12,7 +12,7 @@ export interface MenuFooterLink {
 
 export const navLinks: MenuNavItem[] = [
   { label: "home", href: "/" },
-  { label: "gallery", href: "/#flip-gallery" },
+  { label: "destinations", href: "/#destinations" },
   { label: "about us", href: "/#about-us" },
   { label: "contact", href: "/contact", action: "contact" },
 ];
