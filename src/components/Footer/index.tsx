@@ -23,7 +23,7 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
     title: "Sanctuary",
     items: [
       { label: "Home", href: "/#top" },
-      { label: "About Us", href: "/about" },
+      { label: "About Us", href: "/#about-us" },
       { label: "Contact", href: "/contact" },
     ],
   },

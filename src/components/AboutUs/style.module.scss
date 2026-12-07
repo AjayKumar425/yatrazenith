@@ -1,12 +1,12 @@
-.page {
+.section {
   width: 100%;
-  min-height: 100vh;
   background-color: var(--color-canvas, #f6f5f1);
   color: var(--color-ink, #141413);
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0 clamp(5.5rem, 11vw, 8.5rem);
 }
 
-.hero {
-  padding: clamp(7.5rem, 15vh, 10.5rem) 0 clamp(4.5rem, 10vw, 7.5rem);
+.standalone {
+  padding-top: clamp(7.5rem, 15vh, 10.5rem);
 }
 
 .container {
@@ -16,22 +16,30 @@
   padding: 0 var(--gutter, clamp(1.25rem, 4.5vw, 4rem));
 }
 
+.topRule {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(20, 20, 19, 0.12);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
 .title {
   font-family: var(--font-serif-family);
-  font-size: clamp(2.65rem, 6.2vw, 5.4rem);
+  font-size: clamp(2.65rem, 6vw, 5.2rem);
   font-weight: 200;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   max-width: 16ch;
 
   em {
     font-style: italic;
     font-weight: 200;
+    padding-right: 0.08em;
   }
 }
 
 .grid {
-  margin-top: clamp(3rem, 7vw, 5.5rem);
+  margin-top: clamp(2.75rem, 6vw, 4.75rem);
   padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid rgba(20, 20, 19, 0.12);
   display: grid;
@@ -71,7 +79,7 @@
 }
 
 .metrics {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   padding: 1.5rem 0;
   border-top: 1px solid rgba(20, 20, 19, 0.12);
   border-bottom: 1px solid rgba(20, 20, 19, 0.12);
@@ -106,7 +114,7 @@
 }
 
 .ctaWrap {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   display: flex;
   align-items: center;
 }
@@ -122,6 +130,10 @@
 
   &:hover {
     border-color: #141413;
+
+    .ctaArrow {
+      transform: translateX(4px);
+    }
   }
 }
 
@@ -138,4 +150,9 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.ctaArrow {
+  display: inline-block;
+  transition: transform 0.35s var(--ease-editorial);
 }
