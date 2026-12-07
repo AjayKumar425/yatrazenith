@@ -5,6 +5,7 @@ import Preloader from "@/components/Preloader";
 import Landing from "@/components/Landing";
 import FlipGallery from "@/components/FlipGallery";
 import AboutUs from "@/components/AboutUs";
+import ContactPrompt from "@/components/ContactPrompt";
 import Footer from "@/components/Footer";
 
 export default function HomeClient() {
@@ -13,9 +14,12 @@ export default function HomeClient() {
   return (
     <section>
       <Preloader />
-      <Landing />
-      <FlipGallery />
-      <AboutUs />
+      <div className="stickyContentLayer">
+        <Landing />
+        <FlipGallery />
+        <AboutUs />
+        <ContactPrompt />
+      </div>
       <Footer />
     </section>
   );

@@ -1,9 +1,15 @@
 .footer {
-  position: relative;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
   overflow: hidden;
   background-color: #000000;
   color: #ffffff;
-  padding-top: clamp(3.5rem, 6.5vw, 5.5rem);
+  padding-top: clamp(3rem, 5.2vw, 4.5rem);
+
+  @media (max-height: 580px) {
+    position: relative;
+  }
 }
 
 .container {
@@ -146,7 +152,7 @@
 }
 
 .wordmarkWrap {
-  margin-top: clamp(5.5rem, 13vw, 11.5rem);
+  margin-top: clamp(3.75rem, 9vw, 7.25rem);
   width: 100%;
   overflow: hidden;
   padding-top: 0.5rem;
@@ -164,5 +170,4 @@
   white-space: nowrap;
   color: #ffffff;
   user-select: none;
-  will-change: transform, opacity;
 }

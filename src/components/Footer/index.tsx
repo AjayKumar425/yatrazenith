@@ -1,16 +1,10 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import Rounded from "@/ui/Rounded";
-import MaskReveal from "@/ui/MaskReveal";
 import PerspectiveText from "@/ui/PerspectiveText";
 import { openContactDrawer } from "@/components/ContactDrawer";
 import styles from "./style.module.scss";
-
-gsap.registerPlugin(useGSAP);
 
 interface FooterLinkItem {
   label: string;
@@ -50,100 +44,21 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
 ];
 
 export default function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const footer = footerRef.current;
-      if (!footer) return;
-
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      if (prefersReducedMotion) return;
-
-      const cols = footer.querySelectorAll("[data-footer-col]");
-      const wordmark = wordmarkRef.current;
-
-      const revealFooter = () => {
-        gsap.fromTo(
-          cols,
-          { y: 16, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.85,
-            stagger: 0.06,
-            ease: "expo.out",
-            clearProps: "transform",
-          }
-        );
-
-        if (wordmark) {
-          gsap.fromTo(
-            wordmark,
-            { yPercent: 32, autoAlpha: 0 },
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              duration: 1.15,
-              ease: "expo.out",
-              clearProps: "transform",
-            }
-          );
-        }
-      };
-
-      const rect = footer.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.96) {
-        revealFooter();
-        return;
-      }
-
-      gsap.set(cols, { y: 16, autoAlpha: 0 });
-      if (wordmark) gsap.set(wordmark, { yPercent: 32, autoAlpha: 0 });
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (
-              entry.isIntersecting ||
-              entry.boundingClientRect.top <= window.innerHeight
-            ) {
-              revealFooter();
-              observer.disconnect();
-              break;
-            }
-          }
-        },
-        { threshold: 0.01 }
-      );
-
-      observer.observe(footer);
-      return () => observer.disconnect();
-    },
-    { scope: footerRef }
-  );
-
   return (
-    <footer ref={footerRef} id="footer" className={styles.footer}>
+    <footer id="footer" className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.topGrid}>
           <div className={styles.introCol}>
-            <MaskReveal className={styles.eyebrow}>
+            <span className={styles.eyebrow}>
               Stay Inspired, Travel Deeper
-            </MaskReveal>
+            </span>
 
             <h2 className={styles.statement}>
-              <MaskReveal delay={0.08}>
-                Discover a quiet Himalayan retreat where stillness, craft, and
-                unhurried passage come together.
-              </MaskReveal>
+              Discover a quiet Himalayan retreat where stillness, craft, and
+              unhurried passage come together.
             </h2>
 
-            <div className={styles.ctaWrap} data-footer-col>
+            <div className={styles.ctaWrap}>
               <Rounded className={styles.ctaBtn} backgroundColor="#ffffff">
                 <button
                   type="button"
@@ -161,7 +76,7 @@ export default function Footer() {
 
           <div className={styles.navCols}>
             {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title} data-footer-col>
+              <div key={col.title}>
                 <div className={styles.colTitle}>{col.title}</div>
                 <ul className={styles.list}>
                   {col.items.map((item) => {
@@ -196,9 +111,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.wordmarkWrap} aria-hidden="true">
-        <div ref={wordmarkRef} className={styles.wordmark}>
-          YATRA ZENITH
-        </div>
+        <div className={styles.wordmark}>YATRA ZENITH</div>
       </div>
     </footer>
   );

@@ -1,0 +1,83 @@
+.section {
+  width: 100%;
+  min-height: 82svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-canvas, #f6f5f1);
+  color: var(--color-ink, #141413);
+  padding: clamp(5rem, 12vh, 9rem) var(--gutter, clamp(1.25rem, 4.5vw, 4rem));
+}
+
+.inner {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heading {
+  font-family: var(--font-sans-family);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: var(--color-ink, #141413);
+}
+
+.splitChar {
+  will-change: opacity;
+}
+
+.subtext {
+  margin-top: 0.45rem;
+  font-family: var(--font-sans-family);
+  font-size: clamp(0.84rem, 1.1vw, 0.94rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: rgba(20, 20, 19, 0.56);
+}
+
+.ctaWrap {
+  margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
+}
+
+.pillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 5px;
+  background-color: rgba(20, 20, 19, 0.06);
+  border: 1px solid rgba(20, 20, 19, 0.08);
+  font-family: var(--font-sans-family);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-ink, #141413);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(20, 20, 19, 0.11);
+    border-color: rgba(20, 20, 19, 0.18);
+
+    .dot {
+      transform: scale(1.25);
+    }
+  }
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-ink, #141413);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}

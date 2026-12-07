@@ -2,6 +2,7 @@
 
 import { useSmoothScroll } from "@/lib/useSmoothScroll";
 import AboutUs from "@/components/AboutUs";
+import ContactPrompt from "@/components/ContactPrompt";
 import Footer from "@/components/Footer";
 
 export default function AboutPage() {
@@ -9,7 +10,10 @@ export default function AboutPage() {
 
   return (
     <main>
-      <AboutUs standalone />
+      <div className="stickyContentLayer">
+        <AboutUs standalone />
+        <ContactPrompt />
+      </div>
       <Footer />
     </main>
   );

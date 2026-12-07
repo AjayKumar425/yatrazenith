@@ -130,3 +130,9 @@ button {
   cursor: pointer;
   color: inherit;
 }
+
+.stickyContentLayer {
+  position: relative;
+  z-index: 2;
+  background-color: var(--color-canvas);
+}
