@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
@@ -52,7 +53,9 @@ export default function RootLayout({
       className={`${editorial.variable} ${jakarta.variable} ${geistMono.variable}`}
     >
       <body>
-        <Header />
+        <Suspense fallback={null}>
+          <Header />
+        </Suspense>
         <ContactDrawer />
         {children}
       </body>

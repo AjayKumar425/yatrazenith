@@ -17,6 +17,7 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
     title: "Sanctuary",
     items: [
       { label: "Home", href: "/#top" },
+      { label: "Gallery", href: "/gallery" },
       { label: "About Us", href: "/#about-us" },
       { label: "Contact", href: "/contact" },
     ],
@@ -24,9 +25,9 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
   {
     title: "Regions",
     items: [
-      { label: "Himachal", href: "/#destinations" },
-      { label: "Uttarakhand", href: "/#destinations" },
-      { label: "Nepal", href: "/#destinations" },
+      { label: "Himachal Pradesh", href: "/gallery/himachal-pradesh" },
+      { label: "Uttarakhand", href: "/gallery/uttarakhand" },
+      { label: "Nepal", href: "/gallery/nepal" },
     ],
   },
   {

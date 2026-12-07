@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -148,7 +149,11 @@ export default function Destinations({
           </ul>
 
           <div className={styles.previewCol} data-dest-reveal>
-            <div className={styles.mediaFrame}>
+            <Link
+              href={`/gallery/${activeItem.slug}`}
+              className={styles.mediaFrame}
+              aria-label={`Open ${activeItem.name} gallery`}
+            >
               {items.map((item, idx) => {
                 const isActive = idx === safeIndex;
 
@@ -176,8 +181,11 @@ export default function Destinations({
               <div className={styles.mediaMeta}>
                 <span className={styles.mediaIndex}>{activeItem.index}</span>
                 <span className={styles.mediaName}>{activeItem.name}</span>
+                <span className={styles.mediaPrompt} aria-hidden="true">
+                  Gallery ↗
+                </span>
               </div>
-            </div>
+            </Link>
 
             <div className={styles.ctaBar}>
               <Rounded className={styles.ctaBtn} backgroundColor="#141413">
@@ -192,6 +200,13 @@ export default function Destinations({
                   </span>
                 </button>
               </Rounded>
+
+              <Link
+                href={`/gallery/${activeItem.slug}`}
+                className={styles.galleryLink}
+              >
+                <PerspectiveText label="Explore Gallery →" />
+              </Link>
             </div>
           </div>
         </div>
