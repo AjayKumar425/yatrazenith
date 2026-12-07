@@ -1,63 +1,90 @@
 "use client";
 
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import React, { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
 
 interface MagneticProps {
-    children: React.ReactElement;
+  children: React.ReactElement;
+  strength?: number;
+  disabled?: boolean;
 }
 
-export default function MagneticWrapper({ children }: MagneticProps) {
-    const magnetic = useRef<HTMLElement>(null);
+export default function MagneticWrapper({
+  children,
+  strength = 0.35,
+  disabled = false,
+}: MagneticProps) {
+  const magnetic = useRef<HTMLElement>(null);
 
-    useGSAP(() => {
-        if (!magnetic.current) return;
-        if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-            return;
-        }
+  useGSAP(
+    () => {
+      const element = magnetic.current;
+      if (!element) return;
 
-        const element = magnetic.current;
+      if (
+        typeof window !== "undefined" &&
+        !window.matchMedia(
+          "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+        ).matches
+      ) {
+        return;
+      }
 
-        const xTo = gsap.quickTo(element, 'x', {
-            duration: 1,
-            ease: 'elastic.out(1, 0.3)'
+      if (disabled) {
+        gsap.to(element, {
+          x: 0,
+          y: 0,
+          duration: 0.45,
+          ease: "expo.out",
         });
-        const yTo = gsap.quickTo(element, 'y', {
-            duration: 1,
-            ease: 'elastic.out(1, 0.3)'
-        });
+        return;
+      }
 
-        const handleMouseMove = (e: MouseEvent) => {
-            const { clientX, clientY } = e;
-            const { height, width, left, top } = element.getBoundingClientRect();
-            const x = clientX - (left + width / 2);
-            const y = clientY - (top + height / 2);
-            xTo(x * 0.35);
-            yTo(y * 0.35);
-        };
+      const xTo = gsap.quickTo(element, "x", {
+        duration: 1,
+        ease: "elastic.out(1, 0.3)",
+      });
+      const yTo = gsap.quickTo(element, "y", {
+        duration: 1,
+        ease: "elastic.out(1, 0.3)",
+      });
 
-        const handleMouseLeave = () => {
-            xTo(0);
-            yTo(0);
-        };
+      const handleMouseMove = (e: MouseEvent) => {
+        const { clientX, clientY } = e;
+        const { height, width, left, top } = element.getBoundingClientRect();
+        const x = clientX - (left + width / 2);
+        const y = clientY - (top + height / 2);
+        xTo(x * strength);
+        yTo(y * strength);
+      };
 
-        element.addEventListener('mousemove', handleMouseMove);
-        element.addEventListener('mouseleave', handleMouseLeave);
+      const handleMouseLeave = () => {
+        xTo(0);
+        yTo(0);
+      };
 
-        return () => {
-            element.removeEventListener('mousemove', handleMouseMove);
-            element.removeEventListener('mouseleave', handleMouseLeave);
-        };
-    }, { scope: magnetic });
+      element.addEventListener("mousemove", handleMouseMove);
+      element.addEventListener("mouseleave", handleMouseLeave);
 
-    if (!React.isValidElement(children)) {
-        return children;
+      return () => {
+        element.removeEventListener("mousemove", handleMouseMove);
+        element.removeEventListener("mouseleave", handleMouseLeave);
+      };
+    },
+    { scope: magnetic, dependencies: [strength, disabled] }
+  );
+
+  if (!React.isValidElement(children)) {
+    return children;
+  }
+
+  return React.cloneElement(
+    children as React.ReactElement<Record<string, unknown>>,
+    {
+      ref: magnetic,
     }
-
-    return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
-        ref: magnetic
-    });
+  );
 }

@@ -71,28 +71,15 @@ export default function Header() {
   return (
     <>
       <header
-        className={`${styles.header} ${useLightSurface ? styles.lightBar : ""} ${
-          isScrolled ? styles.scrolled : ""
-        } ${isOpen ? styles.menuOpen : ""} ${isBarRevealed ? styles.revealed : ""}`}
+        className={`${styles.header} ${useLightSurface ? styles.lightSurface : ""} ${
+          isBarRevealed ? styles.revealed : ""
+        }`}
       >
-        <button
-          type="button"
-          className={styles.menuToggle}
-          onClick={() => setIsOpen((v) => !v)}
-          aria-expanded={isOpen}
-          aria-controls="primary-navigation-overlay"
-        >
-          <span className={styles.hamburger} aria-hidden="true">
-            <span />
-            <span />
-          </span>
-          <span>{isOpen ? "Close" : "Menu"}</span>
-        </button>
-
         <Link
           href="/"
           className={styles.brand}
           onClick={() => setIsOpen(false)}
+          aria-label="Yatra Zenith Home"
         >
           <span className={styles.logoFrame}>
             <Image
@@ -100,14 +87,11 @@ export default function Header() {
               alt="Yatra Zenith"
               width={32}
               height={32}
-              priority
+              preload
               className={styles.logoImg}
             />
           </span>
-          <span className={styles.brandText}>
-            <span className={styles.brandTitle}>Yatra Zenith</span>
-            <span className={styles.brandSub}>Journeys Above the Ordinary</span>
-          </span>
+          <span className={styles.brandTitle}>Yatra Zenith</span>
         </Link>
 
         <div className={styles.actions}>
@@ -128,6 +112,8 @@ export default function Header() {
 
       <HeaderNav
         isOpen={isOpen}
+        isBarRevealed={isBarRevealed}
+        onToggle={() => setIsOpen((v) => !v)}
         onClose={() => setIsOpen(false)}
         onOpenContact={handleOpenContact}
       />

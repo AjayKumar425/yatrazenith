@@ -78,9 +78,6 @@
   will-change: transform;
 }
 
-/* ==========================================================================
-   STAGE GRID (Constant 12x9 desktop / 6x8 mobile tracks for zero Flip jitter)
-   ========================================================================== */
 
 .stage {
   position: relative;
@@ -99,7 +96,6 @@
   }
 }
 
-/* State A: Suspended Asymmetric Contact Sheet (Generous negative space) */
 .card[data-card="chopta"] {
   grid-column: 1 / 4;
   grid-row: 1 / 5;

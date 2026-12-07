@@ -10,24 +10,33 @@ import styles from "./style.module.scss";
 
 export interface HeaderNavProps {
   isOpen: boolean;
+  isBarRevealed: boolean;
+  onToggle: () => void;
   onClose: () => void;
   onOpenContact: () => void;
 }
 
 /**
- * Minimal full-screen navigation overlay with PerspectiveText links and MenuFooter.
+ * Floating top-center pill that expands smoothly into a compact blurred-backdrop
+ * dark navigation card with a hover dot toggle indicator.
  */
 export default function HeaderNav({
   isOpen,
+  isBarRevealed,
+  onToggle,
   onClose,
   onOpenContact,
 }: HeaderNavProps) {
-  const overlayRef = useRef<HTMLElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const hasInteractedRef = useRef(false);
 
   useEffect(() => {
-    const overlay = overlayRef.current;
-    if (!overlay) return;
+    const backdrop = backdropRef.current;
+    const surface = surfaceRef.current;
+    const body = bodyRef.current;
+    if (!backdrop || !surface || !body) return;
 
     document.body.style.overflow = isOpen ? "hidden" : "";
 
@@ -35,9 +44,21 @@ export default function HeaderNav({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const closedWidth = window.innerWidth <= 560 ? 128 : 204;
+    const openWidth = Math.min(340, window.innerWidth - 32);
+
     if (prefersReducedMotion) {
-      gsap.set(overlay, {
-        clipPath: isOpen ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)",
+      gsap.set(backdrop, {
+        autoAlpha: isOpen ? 1 : 0,
+        pointerEvents: isOpen ? "auto" : "none",
+      });
+      gsap.set(surface, {
+        width: isOpen ? openWidth : closedWidth,
+        borderRadius: isOpen ? 16 : 22,
+      });
+      gsap.set(body, {
+        height: isOpen ? "auto" : 0,
+        opacity: isOpen ? 1 : 0,
         pointerEvents: isOpen ? "auto" : "none",
       });
       return () => {
@@ -47,10 +68,8 @@ export default function HeaderNav({
 
     if (!hasInteractedRef.current) {
       if (!isOpen) {
-        gsap.set(overlay, {
-          clipPath: "inset(0 0 100% 0)",
-          pointerEvents: "none",
-        });
+        gsap.set(backdrop, { autoAlpha: 0, pointerEvents: "none" });
+        gsap.set(body, { height: 0, opacity: 0, pointerEvents: "none" });
         return () => {
           document.body.style.overflow = "";
         };
@@ -58,45 +77,111 @@ export default function HeaderNav({
       hasInteractedRef.current = true;
     }
 
+    const items = body.querySelectorAll("[data-menu-reveal]");
     const tl = gsap.timeline();
-    tl.to(overlay, {
-      clipPath: isOpen ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)",
-      duration: isOpen ? 0.85 : 0.7,
-      ease: "expo.inOut",
-      pointerEvents: isOpen ? "auto" : "none",
-    });
 
     if (isOpen) {
-      const items = overlay.querySelectorAll("[data-menu-reveal]");
-      const footer = overlay.querySelector("[data-menu-footer]");
+      hasInteractedRef.current = true;
 
-      tl.fromTo(
-        items,
-        { yPercent: 110 },
+      const currentWidth = surface.offsetWidth;
+      gsap.set(surface, { width: openWidth });
+      gsap.set(body, { height: "auto" });
+      const targetHeight = body.offsetHeight;
+      gsap.set(surface, { width: currentWidth });
+      gsap.set(body, { height: 0, opacity: 0 });
+
+      tl.to(
+        backdrop,
         {
-          yPercent: 0,
-          duration: 0.85,
-          stagger: 0.06,
-          ease: "expo.out",
-          clearProps: "transform",
+          autoAlpha: 1,
+          duration: 0.42,
+          ease: "power2.out",
+          pointerEvents: "auto",
         },
-        0.18
-      );
-
-      if (footer) {
-        tl.fromTo(
-          footer,
-          { y: 16, autoAlpha: 0 },
+        0
+      )
+        .to(
+          surface,
+          {
+            width: openWidth,
+            borderRadius: 16,
+            duration: 0.62,
+            ease: "expo.inOut",
+          },
+          0
+        )
+        .to(
+          body,
+          {
+            height: targetHeight,
+            opacity: 1,
+            duration: 0.62,
+            ease: "expo.inOut",
+            pointerEvents: "auto",
+          },
+          0
+        )
+        .fromTo(
+          items,
+          { y: 12, autoAlpha: 0 },
           {
             y: 0,
             autoAlpha: 1,
-            duration: 0.7,
-            ease: "expo.out",
+            duration: 0.48,
+            stagger: 0.045,
+            ease: "power3.out",
             clearProps: "transform",
           },
-          0.3
-        );
-      }
+          0.2
+        )
+        .set(body, { height: "auto" });
+    } else {
+      const currentBodyHeight = body.offsetHeight;
+      gsap.set(body, { height: currentBodyHeight });
+
+      tl.to(
+        items,
+        {
+          y: -6,
+          autoAlpha: 0,
+          duration: 0.2,
+          stagger: 0.02,
+          ease: "power2.in",
+        },
+        0
+      )
+        .to(
+          body,
+          {
+            height: 0,
+            opacity: 0,
+            duration: 0.46,
+            ease: "expo.inOut",
+            pointerEvents: "none",
+          },
+          0.06
+        )
+        .to(
+          surface,
+          {
+            width: closedWidth,
+            borderRadius: 22,
+            duration: 0.52,
+            ease: "expo.inOut",
+          },
+          0.06
+        )
+        .to(
+          backdrop,
+          {
+            autoAlpha: 0,
+            duration: 0.38,
+            ease: "power2.in",
+            pointerEvents: "none",
+          },
+          0.1
+        )
+        .set(surface, { clearProps: "width,borderRadius" });
     }
 
     return () => {
@@ -114,60 +199,91 @@ export default function HeaderNav({
   };
 
   return (
-    <nav
-      ref={overlayRef}
-      id="primary-navigation-overlay"
-      className={styles.overlay}
-      aria-label="Primary Navigation"
-      aria-hidden={!isOpen}
-      data-lenis-prevent
-    >
-      <div className={styles.overlayInner}>
-        <div className={styles.navSection}>
-          <span className={styles.sectionLabel}>Navigation</span>
+    <>
+      <div
+        ref={backdropRef}
+        className={styles.backdrop}
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
-          <ul className={styles.navList}>
-            {navLinks.map((item) => {
-              const rowContent = (
-                <span className={styles.navMask}>
-                  <span className={styles.navRow} data-menu-reveal>
-                    <span className={styles.navNum}>{item.num}</span>
-                    <span className={styles.navLabel}>
-                      <PerspectiveText label={item.label} />
-                    </span>
-                  </span>
+      <div
+        className={`${styles.anchor} ${isBarRevealed ? styles.revealed : ""}`}
+      >
+        <div
+          ref={surfaceRef}
+          id="primary-navigation-overlay"
+          className={styles.surface}
+          role="region"
+          aria-label="Site menu"
+        >
+          <button
+            type="button"
+            className={styles.topRow}
+            onClick={onToggle}
+            aria-expanded={isOpen}
+            aria-controls="primary-navigation-list"
+          >
+            <span className={styles.pillLead}>
+              {isOpen ? (
+                <span className={styles.brandNote}>yatra zenith</span>
+              ) : (
+                <span className={styles.bracketMark} aria-hidden="true">
+                  [yz]
                 </span>
-              );
+              )}
+            </span>
 
-              return (
-                <li key={item.num} className={styles.navItem}>
-                  {item.action === "contact" ? (
-                    <button
-                      type="button"
-                      className={`${styles.navLink} ${styles.navButton}`}
-                      onClick={() => handleItemClick(item)}
-                      tabIndex={isOpen ? 0 : -1}
-                    >
-                      {rowContent}
-                    </button>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className={styles.navLink}
-                      onClick={() => handleItemClick(item)}
-                      tabIndex={isOpen ? 0 : -1}
-                    >
-                      {rowContent}
-                    </Link>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+            <span className={styles.toggleWrap}>
+              <span className={styles.toggleDot} aria-hidden="true" />
+              <span className={styles.toggleLabel}>
+                {isOpen ? "close" : "menu"}
+              </span>
+            </span>
+          </button>
+
+          <div
+            ref={bodyRef}
+            id="primary-navigation-list"
+            className={styles.body}
+            aria-hidden={!isOpen}
+          >
+            <nav className={styles.bodyInner} aria-label="Primary Navigation">
+              <ul className={styles.navList}>
+                {navLinks.map((item) => (
+                  <li
+                    key={item.label}
+                    className={styles.navItem}
+                    data-menu-reveal
+                  >
+                    {item.action === "contact" ? (
+                      <button
+                        type="button"
+                        className={`${styles.navLink} ${styles.navButton}`}
+                        onClick={() => handleItemClick(item)}
+                        tabIndex={isOpen ? 0 : -1}
+                      >
+                        <PerspectiveText label={item.label} />
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className={styles.navLink}
+                        onClick={() => handleItemClick(item)}
+                        tabIndex={isOpen ? 0 : -1}
+                      >
+                        <PerspectiveText label={item.label} />
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              <MenuFooter />
+            </nav>
+          </div>
         </div>
-
-        <MenuFooter />
       </div>
-    </nav>
+    </>
   );
 }

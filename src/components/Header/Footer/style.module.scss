@@ -1,39 +1,33 @@
 .menuFooter {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.5rem 2.5rem;
+  gap: 1rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(248, 248, 246, 0.12);
 }
 
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.groupLabel {
+.brandMark {
   font-family: var(--font-mono-family);
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(248, 248, 246, 0.42);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(248, 248, 246, 0.9);
+  white-space: nowrap;
 }
 
-.links {
+.socials {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.35rem;
+  align-items: center;
+  gap: 0.95rem;
 }
 
 .link {
-  color: rgba(248, 248, 246, 0.78);
+  color: rgba(248, 248, 246, 0.56);
   text-decoration: none;
-  font-family: var(--font-mono-family);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-sans-family);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   transition: color 0.25s ease;
 
   &:hover,
