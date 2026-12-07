@@ -20,10 +20,6 @@ export default function AboutPage() {
     <main className={styles.page}>
       <section className={styles.hero} aria-labelledby="about-heading">
         <div className={styles.container}>
-          <span className={styles.eyebrow}>
-            About Us · Dehradun &amp; Leh Atelier
-          </span>
-
           <h1 id="about-heading" className={styles.title}>
             <MaskReveal>
               Quiet passage across India&apos;s <em>highest valleys.</em>

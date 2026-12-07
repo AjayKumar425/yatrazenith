@@ -15,10 +15,8 @@ interface FlipPhoto {
   src: string;
   alt: string;
   index: string;
-  plate: string;
   title: string;
   region: string;
-  elevation: string;
   isFeatured?: boolean;
 }
 
@@ -28,20 +26,16 @@ const FLIP_PHOTOS: FlipPhoto[] = [
     src: "/images/chopta.jpg",
     alt: "Chopta alpine ridge at dusk in the Garhwal Himalayas",
     index: "01",
-    plate: "PLATE I",
     title: "Chopta Meadows",
     region: "Garhwal",
-    elevation: "2,680 M",
   },
   {
     id: "journey",
     src: "/images/journey.jpg",
     alt: "Unhurried mountain passage along a quiet Himalayan valley",
     index: "02",
-    plate: "PLATE II · PANORAMIC STUDY",
     title: "The High Crossing",
     region: "Garhwal Divide",
-    elevation: "3,120 M",
     isFeatured: true,
   },
   {
@@ -49,20 +43,16 @@ const FLIP_PHOTOS: FlipPhoto[] = [
     src: "/images/kartik.jpg",
     alt: "High ridge trail leading toward Kartik Swami summit",
     index: "03",
-    plate: "PLATE III",
     title: "Kartik Swami",
     region: "Rudraprayag",
-    elevation: "3,050 M",
   },
   {
     id: "nt",
     src: "/images/nt.jpg",
     alt: "High-altitude Himalayan valley beneath dramatic mountain clouds",
     index: "04",
-    plate: "PLATE IV",
     title: "Cloud Basin",
     region: "Upper Divide",
-    elevation: "3,400 M",
   },
 ];
 
@@ -71,8 +61,6 @@ export default function FlipGallery() {
   const pinWrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const progressPctRef = useRef<HTMLSpanElement>(null);
-  const progressStateRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
@@ -87,9 +75,6 @@ export default function FlipGallery() {
 
       if (prefersReducedMotion) {
         stage.classList.add(styles.isExpanded);
-        if (progressPctRef.current) progressPctRef.current.textContent = "100%";
-        if (progressStateRef.current)
-          progressStateRef.current.textContent = "PANORAMA";
         return;
       }
 
@@ -104,10 +89,6 @@ export default function FlipGallery() {
       const heroScrim = stage.querySelector<HTMLElement>(
         '[data-card="journey"] [data-flip-scrim]'
       );
-      const heroReveals = gsap.utils.toArray<HTMLElement>(
-        "[data-hero-reveal]",
-        stage
-      );
       const headerMasks = gsap.utils.toArray<HTMLElement>(
         "[data-header-reveal]",
         section
@@ -115,7 +96,6 @@ export default function FlipGallery() {
 
       if (cards.length === 0) return;
 
-      // Subtle editorial entrance for header typography (isolated from Flip cards)
       if (headerMasks.length > 0) {
         gsap.fromTo(
           headerMasks,
@@ -147,18 +127,13 @@ export default function FlipGallery() {
           flipTl = null;
         }
 
-        // Reset DOM to pure State A before taking Flip snapshot
         stage.classList.remove(styles.isExpanded);
         gsap.set(cards, { clearProps: "all" });
         if (heroImage) gsap.set(heroImage, { clearProps: "all" });
         if (railImages.length) gsap.set(railImages, { clearProps: "all" });
         if (heroScrim) gsap.set(heroScrim, { clearProps: "all" });
-        if (heroReveals.length) gsap.set(heroReveals, { clearProps: "all" });
 
-        // Capture State A geometry
         const state = Flip.getState(cards);
-
-        // Apply State B layout (Cinema Monolith + Vertical Index Rail)
         stage.classList.add(styles.isExpanded);
 
         const tl = gsap.timeline({
@@ -169,27 +144,9 @@ export default function FlipGallery() {
             scrub: 0.85,
             pin: true,
             anticipatePin: 1,
-            onUpdate: (self) => {
-              const pct = Math.round(self.progress * 100);
-              if (progressPctRef.current) {
-                progressPctRef.current.textContent = `${String(pct).padStart(
-                  2,
-                  "0"
-                )}%`;
-              }
-              if (progressStateRef.current) {
-                progressStateRef.current.textContent =
-                  self.progress > 0.78
-                    ? "PANORAMA"
-                    : self.progress > 0.08
-                    ? "REFRAME"
-                    : "CONTACT SHEET";
-              }
-            },
           },
         });
 
-        // 1. Core spatial Flip (0.00 -> 0.80)
         tl.add(
           Flip.from(state, {
             duration: 0.8,
@@ -202,7 +159,6 @@ export default function FlipGallery() {
           0
         );
 
-        // 2. Optical lens de-zoom on the expanding centerpiece
         if (heroImage) {
           tl.fromTo(
             heroImage,
@@ -212,7 +168,6 @@ export default function FlipGallery() {
           );
         }
 
-        // 3. Counter-motion breath on the orbiting companion plates
         if (railImages.length) {
           tl.fromTo(
             railImages,
@@ -227,7 +182,6 @@ export default function FlipGallery() {
           );
         }
 
-        // 4. Deepen hero scrim as it opens into cinema ratio
         if (heroScrim) {
           tl.fromTo(
             heroScrim,
@@ -237,23 +191,6 @@ export default function FlipGallery() {
           );
         }
 
-        // 5. Masked editorial caption & plate metadata reveal
-        if (heroReveals.length) {
-          tl.fromTo(
-            heroReveals,
-            { yPercent: 115, opacity: 0 },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.34,
-              stagger: 0.06,
-              ease: "power3.out",
-            },
-            0.52
-          );
-        }
-
-        // 6. Hairline scroll progress bar
         if (progressBarRef.current) {
           tl.fromTo(
             progressBarRef.current,
@@ -263,7 +200,6 @@ export default function FlipGallery() {
           );
         }
 
-        // 7. Deliberate settle beat at the end so the resolved frame breathes before unpin
         tl.to({}, { duration: 0.14 }, 0.86);
 
         flipTl = tl;
@@ -317,35 +253,18 @@ export default function FlipGallery() {
     >
       <div ref={pinWrapRef} className={styles.pinWrap}>
         <header className={styles.header}>
-          <div className={styles.titleGroup}>
-            <div className={styles.maskLine}>
-              <span className={styles.eyebrow} data-header-reveal>
-                Archive IV · 30.48° N, 79.21° E · Garhwal Monograph
-              </span>
-            </div>
-            <div className={styles.maskLine}>
-              <h2
-                id="flip-gallery-heading"
-                className={styles.heading}
-                data-header-reveal
-              >
-                Where the treeline <em>gives way to light.</em>
-              </h2>
-            </div>
+          <div className={styles.maskLine}>
+            <h2
+              id="flip-gallery-heading"
+              className={styles.heading}
+              data-header-reveal
+            >
+              Where the treeline <em>gives way to light.</em>
+            </h2>
           </div>
 
-          <div className={styles.telemetry} aria-hidden="true">
-            <div className={styles.telemetryMeta}>
-              <span ref={progressStateRef} className={styles.telemetryState}>
-                CONTACT SHEET
-              </span>
-              <span ref={progressPctRef} className={styles.telemetryPct}>
-                00%
-              </span>
-            </div>
-            <div className={styles.progressTrack}>
-              <div ref={progressBarRef} className={styles.progressFill} />
-            </div>
+          <div className={styles.progressTrack} aria-hidden="true">
+            <div ref={progressBarRef} className={styles.progressFill} />
           </div>
         </header>
 
@@ -364,7 +283,7 @@ export default function FlipGallery() {
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  priority={photo.isFeatured}
+                  preload={photo.isFeatured}
                   sizes={
                     photo.isFeatured
                       ? "(max-width: 768px) 94vw, 72vw"
@@ -380,34 +299,14 @@ export default function FlipGallery() {
                 aria-hidden="true"
               />
 
-              {photo.isFeatured ? (
-                <div className={styles.plateBadgeWrap} aria-hidden="true">
-                  <span className={styles.plateBadge} data-hero-reveal>
-                    {photo.plate}
-                  </span>
-                </div>
-              ) : null}
-
               <figcaption className={styles.caption}>
                 <div className={styles.captionMeta}>
                   <span className={styles.captionNum}>{photo.index}</span>
                   <span className={styles.captionDivider} aria-hidden="true" />
                   <span className={styles.captionRegion}>{photo.region}</span>
-                  <span className={styles.captionElevation}>
-                    {photo.elevation}
-                  </span>
                 </div>
 
                 <span className={styles.captionTitle}>{photo.title}</span>
-
-                {photo.isFeatured ? (
-                  <div className={styles.maskLine}>
-                    <p className={styles.featuredNote} data-hero-reveal>
-                      Between cedar timberlines and wind-scoured passes — four
-                      field studies recorded at the quiet edge of the monsoon.
-                    </p>
-                  </div>
-                ) : null}
               </figcaption>
             </figure>
           ))}

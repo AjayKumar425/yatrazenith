@@ -16,16 +16,6 @@
   padding: 0 var(--gutter, clamp(1.25rem, 4.5vw, 4rem));
 }
 
-.eyebrow {
-  display: inline-block;
-  margin-bottom: 1.5rem;
-  font-family: var(--font-mono-family);
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.56);
-}
-
 .title {
   font-family: var(--font-serif-family);
   font-size: clamp(2.65rem, 6.2vw, 5.4rem);

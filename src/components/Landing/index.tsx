@@ -130,36 +130,25 @@ export default function Landing() {
         titleSplit = SplitText.create(titleRef.current, {
           type: "lines",
           mask: "lines",
-          linesClass: styles.splitLine,
+          linesClass: `${styles.splitLine} hero-split-line`,
+          autoSplit: true,
         });
 
         leadSplit = SplitText.create(leadRef.current, {
           type: "lines",
           mask: "lines",
-          linesClass: styles.splitLine,
+          linesClass: `${styles.splitLine} hero-split-line`,
+          autoSplit: true,
         });
-
-        const masks = [...titleSplit.masks, ...leadSplit.masks];
-        if (masks.length > 0) {
-          gsap.set(masks, {
-            paddingTop: "0.2em",
-            paddingBottom: "0.28em",
-            marginTop: "-0.2em",
-            marginBottom: "-0.28em",
-            paddingLeft: "0.08em",
-            paddingRight: "0.22em",
-            marginLeft: "-0.08em",
-            marginRight: "-0.22em",
-          });
-        }
 
         gsap.set([titleRef.current, leadRef.current], { autoAlpha: 1 });
 
         revealTl = gsap.timeline({
           defaults: { ease: "expo.out" },
           onComplete: () => {
-            titleSplit?.revert();
-            leadSplit?.revert();
+            gsap.set([...(titleSplit?.lines ?? []), ...(leadSplit?.lines ?? [])], {
+              clearProps: "willChange",
+            });
           },
         });
 
@@ -178,41 +167,41 @@ export default function Landing() {
             { yPercent: 112 },
             {
               yPercent: 0,
-              duration: 1.25,
-              stagger: 0.1,
+              duration: 1.15,
+              stagger: 0.09,
             },
-            0.16
+            0.08
           )
           .to(
             dividerRef.current,
             {
               scaleX: 1,
-              duration: 1.1,
+              duration: 1.0,
               ease: "expo.inOut",
             },
-            0.36
+            0.22
           )
           .fromTo(
             leadSplit.lines,
-            { yPercent: 112 },
+            { yPercent: 115 },
             {
               yPercent: 0,
-              duration: 1.0,
-              stagger: 0.06,
+              duration: 1.05,
+              stagger: 0.08,
             },
-            0.46
+            0.34
           )
           .fromTo(
             buttonsRef.current,
             { y: 20, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.95 },
-            0.54
+            { y: 0, autoAlpha: 1, duration: 0.9 },
+            0.48
           )
           .fromTo(
             scrollCueRef.current,
             { y: 12, autoAlpha: 0 },
             { y: 0, autoAlpha: 1, duration: 0.85 },
-            0.66
+            0.58
           );
 
         if (scrollLineRef.current) {
@@ -234,6 +223,10 @@ export default function Landing() {
       };
 
       const triggerWhenFontsReady = () => {
+        if (document.fonts.status === "loaded") {
+          playReveal();
+          return;
+        }
         const safety = window.setTimeout(playReveal, 600);
         document.fonts.ready.then(() => {
           window.clearTimeout(safety);
@@ -249,7 +242,7 @@ export default function Landing() {
         window.addEventListener("preloader-exit", triggerWhenFontsReady, {
           once: true,
         });
-        fallbackTimer = window.setTimeout(triggerWhenFontsReady, 2800);
+        fallbackTimer = window.setTimeout(triggerWhenFontsReady, 3600);
       }
 
       return () => {

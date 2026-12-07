@@ -40,23 +40,8 @@
   }
 }
 
-.titleGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
 .maskLine {
   overflow: hidden;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono-family);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.54);
 }
 
 .heading {
@@ -73,46 +58,15 @@
   }
 }
 
-.telemetry {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
-  min-width: 190px;
-
-  @media (max-width: 720px) {
-    align-items: flex-start;
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-.telemetryMeta {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  font-family: var(--font-mono-family);
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.telemetryState {
-  color: rgba(20, 20, 19, 0.54);
-}
-
-.telemetryPct {
-  color: var(--color-ink, #141413);
-  font-variant-numeric: tabular-nums;
-}
-
 .progressTrack {
-  width: 100%;
+  width: clamp(120px, 16vw, 190px);
   height: 1px;
   background-color: rgba(20, 20, 19, 0.14);
   overflow: hidden;
+
+  @media (max-width: 720px) {
+    width: 100%;
+  }
 }
 
 .progressFill {
@@ -277,30 +231,6 @@
   pointer-events: none;
 }
 
-.plateBadgeWrap {
-  position: absolute;
-  top: clamp(0.85rem, 1.6vw, 1.4rem);
-  left: clamp(0.85rem, 1.6vw, 1.4rem);
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.plateBadge {
-  display: inline-block;
-  padding: 0.32rem 0.6rem;
-  border: 1px solid rgba(248, 248, 246, 0.24);
-  background-color: rgba(14, 14, 13, 0.34);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-radius: 2px;
-  font-family: var(--font-mono-family);
-  font-size: 0.56rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(248, 248, 246, 0.9);
-  opacity: 0;
-}
-
 .caption {
   position: absolute;
   inset: auto 0 0 0;
@@ -341,16 +271,10 @@
   }
 }
 
-.captionRegion,
-.captionElevation {
+.captionRegion {
   @media (max-width: 768px) {
     display: none;
   }
-}
-
-.captionElevation {
-  margin-left: auto;
-  color: rgba(248, 248, 246, 0.58);
 }
 
 .captionTitle {
@@ -378,29 +302,9 @@
   padding: clamp(0.65rem, 1.1vw, 1rem);
 }
 
-.featuredNote {
-  margin: 0.3rem 0 0;
-  font-family: var(--font-sans-family);
-  font-size: clamp(0.78rem, 0.95vw, 0.9rem);
-  font-weight: 300;
-  line-height: 1.5;
-  color: rgba(248, 248, 246, 0.82);
-  max-width: 48ch;
-  opacity: 0;
-
-  @media (max-width: 768px) {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .progressFill {
     transform: scaleX(1);
-  }
-
-  .plateBadge,
-  .featuredNote {
-    opacity: 1;
   }
 
   .image {

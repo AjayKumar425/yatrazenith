@@ -90,7 +90,7 @@
   font-size: clamp(3rem, 7.8vw, 6.85rem);
   font-weight: 200;
   letter-spacing: -0.03em;
-  line-height: 1.06;
+  line-height: 1.12;
   max-width: 14ch;
   margin-bottom: clamp(1.75rem, 4vh, 2.85rem);
   text-shadow: 0 8px 36px rgba(0, 0, 0, 0.28);
@@ -104,9 +104,11 @@
 }
 
 .splitLine {
-  padding-block: 0.08em;
-  margin-block: -0.08em;
   will-change: transform;
+}
+
+.hero :global(.hero-split-line-mask) {
+  overflow-clip-margin: 0.22em;
 }
 
 .divider {
