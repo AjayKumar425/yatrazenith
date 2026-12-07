@@ -1,7 +1,11 @@
+"use client";
+
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GalleryView from "@/components/GalleryView";
+import styles from "./style.module.scss";
+
 import {
   DESTINATIONS,
   findDestinationBySlug,
