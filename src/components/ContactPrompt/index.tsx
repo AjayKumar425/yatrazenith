@@ -74,12 +74,12 @@ export default function ContactPrompt() {
           id="contact-prompt-heading"
           className={styles.heading}
         >
-          let&apos;s craft your next passage.
+          let&apos;s plan your next journey.
         </h2>
 
         <p className={styles.subtext}>
-          our desk is open. when you&apos;re ready to explore the high valleys,
-          let&apos;s talk.
+          pick a region and season that fit your plans, and we&apos;ll help shape
+          the rest.
         </p>
 
         <div className={styles.ctaWrap}>
