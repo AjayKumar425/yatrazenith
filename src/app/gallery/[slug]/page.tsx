@@ -1,11 +1,6 @@
-"use client";
-
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import GalleryView from "@/components/GalleryView";
-import styles from "./style.module.scss";
-
 import {
   DESTINATIONS,
   findDestinationBySlug,
@@ -26,7 +21,7 @@ export async function generateMetadata({
   const destination = findDestinationBySlug(slug);
 
   if (!destination) {
-    return { title: "Gallery — Yatra Zenith" };
+    return { title: "Region Gallery — Yatra Zenith" };
   }
 
   return {
@@ -39,11 +34,12 @@ async function RegionGalleryContent({ params }: GallerySlugPageProps) {
   const { slug } = await params;
   const destination = findDestinationBySlug(slug);
 
-  if (!destination) {
-    notFound();
-  }
-
-  return <GalleryView activeDestination={destination} />;
+  return (
+    <GalleryView
+      regionSlug={destination?.slug ?? slug}
+      initialDestination={destination}
+    />
+  );
 }
 
 export default function GallerySlugPage({ params }: GallerySlugPageProps) {

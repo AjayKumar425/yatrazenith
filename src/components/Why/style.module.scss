@@ -1,0 +1,247 @@
+.why {
+  --bg: var(--color-canvas, #f6f5f1);
+  --fg: var(--color-ink, #141413);
+  --muted: rgba(20, 20, 19, 0.64);
+  --rule: rgba(20, 20, 19, 0.14);
+
+  font-family: var(--font-sans-family);
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--fg);
+  display: flex;
+  align-items: stretch;
+  padding: clamp(4rem, 7vh, 6.5rem) clamp(1.25rem, 4vw, 4rem);
+  overflow: hidden;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  column-gap: clamp(2.5rem, 6vw, 7rem);
+  row-gap: 3.5rem;
+}
+
+/* ---------- Left Column ---------- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.introTop {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-serif-family);
+  font-size: clamp(2.5rem, 4.4vw, 4.35rem);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.heading em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}
+
+.lead {
+  margin: 0.5rem 0 0;
+  max-width: 44ch;
+  font-size: clamp(0.98rem, 1.15vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metaLabel {
+  font-family: var(--font-mono-family);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metaValue {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Right Column ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &:hover .item {
+    opacity: 0.42;
+  }
+
+  .item:hover {
+    opacity: 1;
+  }
+}
+
+.topRule,
+.rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--rule);
+  will-change: transform;
+}
+
+.item {
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    .itemTitle {
+      transform: translateX(6px);
+    }
+
+    .index {
+      color: var(--fg);
+    }
+  }
+}
+
+.itemContent {
+  padding: clamp(1.35rem, 2.5vh, 2.15rem) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.itemHeader {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.index {
+  font-family: var(--font-mono-family);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  transition: color 0.35s ease;
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.65vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tag {
+  font-family: var(--font-mono-family);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.itemDesc {
+  margin: 0;
+  padding-left: 3.5rem;
+  max-width: 56ch;
+  font-size: clamp(0.9rem, 1vw, 0.98rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .itemTitle,
+  .index {
+    transition: none;
+  }
+
+  .item:hover .itemTitle {
+    transform: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    gap: 2.25rem;
+  }
+
+  .list:hover .item {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .meta {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .itemHeader {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    row-gap: 0.45rem;
+  }
+
+  .tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .itemDesc {
+    padding-left: 0;
+    margin-top: 0.25rem;
+  }
+}

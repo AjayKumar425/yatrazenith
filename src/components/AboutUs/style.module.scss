@@ -78,40 +78,6 @@
   color: rgba(20, 20, 19, 0.76);
 }
 
-.metrics {
-  margin-top: 1rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid rgba(20, 20, 19, 0.12);
-  border-bottom: 1px solid rgba(20, 20, 19, 0.12);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-
-  @media (max-width: 560px) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.metric {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.metricValue {
-  font-family: var(--font-serif-family);
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 200;
-  line-height: 1;
-}
-
-.metricLabel {
-  font-family: var(--font-mono-family);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(20, 20, 19, 0.54);
-}
 
 .ctaWrap {
   margin-top: 0.75rem;

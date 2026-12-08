@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import GalleryView from "@/components/GalleryView";
+import GalleryDirectory from "@/components/GalleryDirectory";
 
 export const metadata: Metadata = {
-  title: "Gallery — Yatra Zenith",
+  title: "Regions & Gallery — Yatra Zenith",
   description:
-    "Curated Himalayan photography across Himachal Pradesh, Uttarakhand, and Nepal.",
+    "Explore Himalayan photography across Himachal Pradesh, Uttarakhand, and Nepal.",
 };
 
 export default function GalleryPage() {
-  return <GalleryView />;
+  return <GalleryDirectory />;
 }

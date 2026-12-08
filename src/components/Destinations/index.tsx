@@ -5,11 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useCmsStore } from "@/lib/galleryCms";
 import MaskReveal from "@/ui/MaskReveal";
 import PerspectiveText from "@/ui/PerspectiveText";
 import Rounded from "@/ui/Rounded";
 import { openContactDrawer } from "@/components/ContactDrawer";
-import { DESTINATIONS, type DestinationItem } from "./data";
+import type { DestinationItem } from "./data";
 import styles from "./style.module.scss";
 
 gsap.registerPlugin(useGSAP);
@@ -19,17 +20,18 @@ export interface DestinationsProps {
 }
 
 /**
- * Curated travel regions showcase (Himachal, Uttarakhand, Nepal) structured to
- * accept CMS-driven DestinationItem[] entries.
+ * Curated travel regions showcase (Himachal Pradesh, Uttarakhand, Nepal).
+ * Hovering or focusing previews the region; clicking any row opens /gallery/[slug].
  */
-export default function Destinations({
-  items = DESTINATIONS,
-}: DestinationsProps) {
+export default function Destinations({ items }: DestinationsProps) {
+  const cms = useCmsStore();
+  const listItems = items ?? cms.destinations;
+
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const safeIndex = items.length > 0 ? activeIndex % items.length : 0;
-  const activeItem = items[safeIndex];
+  const safeIndex = listItems.length > 0 ? activeIndex % listItems.length : 0;
+  const activeItem = listItems[safeIndex];
 
   useGSAP(
     () => {
@@ -114,7 +116,7 @@ export default function Destinations({
 
         <div className={styles.layout}>
           <ul className={styles.list} role="list">
-            {items.map((item, idx) => {
+            {listItems.map((item, idx) => {
               const isActive = idx === safeIndex;
 
               return (
@@ -125,13 +127,11 @@ export default function Destinations({
                   }`}
                   data-dest-reveal
                 >
-                  <button
-                    type="button"
+                  <Link
+                    href={`/gallery/${item.slug}`}
                     className={styles.itemBtn}
                     onMouseEnter={() => setActiveIndex(idx)}
                     onFocus={() => setActiveIndex(idx)}
-                    onClick={() => setActiveIndex(idx)}
-                    aria-pressed={isActive}
                   >
                     <span className={styles.itemNum}>{item.index}</span>
 
@@ -142,7 +142,7 @@ export default function Destinations({
 
                       <p className={styles.itemSummary}>{item.summary}</p>
                     </div>
-                  </button>
+                  </Link>
                 </li>
               );
             })}
@@ -154,7 +154,7 @@ export default function Destinations({
               className={styles.mediaFrame}
               aria-label={`Open ${activeItem.name} gallery`}
             >
-              {items.map((item, idx) => {
+              {listItems.map((item, idx) => {
                 const isActive = idx === safeIndex;
 
                 return (
@@ -169,6 +169,7 @@ export default function Destinations({
                       src={item.image}
                       alt={item.alt}
                       fill
+                      unoptimized={item.image.startsWith("http")}
                       sizes="(max-width: 920px) 92vw, 42vw"
                       className={styles.image}
                     />
@@ -201,11 +202,8 @@ export default function Destinations({
                 </button>
               </Rounded>
 
-              <Link
-                href={`/gallery/${activeItem.slug}`}
-                className={styles.galleryLink}
-              >
-                <PerspectiveText label="Explore Gallery →" />
+              <Link href="/gallery" className={styles.galleryLink}>
+                <PerspectiveText label="All Regions →" />
               </Link>
             </div>
           </div>

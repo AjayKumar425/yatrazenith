@@ -10,16 +10,6 @@ import styles from "./style.module.scss";
 
 gsap.registerPlugin(useGSAP);
 
-interface AtelierMetric {
-  value: string;
-  label: string;
-}
-
-const ATELIER_METRICS: AtelierMetric[] = [
-  { value: "2018", label: "Founded" },
-  { value: "03", label: "Regions" },
-  { value: "14", label: "Guests Max" },
-];
 
 export interface AboutUsProps {
   standalone?: boolean;
@@ -104,36 +94,27 @@ export default function AboutUs({ standalone = false }: AboutUsProps) {
 
         <HeadingTag id="about-heading" className={styles.title}>
           <MaskReveal>
-            Quiet passage across India&apos;s <em>highest valleys.</em>
+            Journeys led by the people <em>of the hills.</em>
           </MaskReveal>
         </HeadingTag>
 
         <div className={styles.grid}>
           <p className={styles.lead} data-about-reveal>
-            Yatra Zenith is an independent Himalayan travel atelier shaping
-            small-group expeditions and private architectural residences.
+            Yatra Zenith is an independent travel team planning personal journeys
+            across Himachal Pradesh, Uttarakhand, and Nepal.
           </p>
 
           <div className={styles.bodyCol}>
             <p className={styles.copy} data-about-reveal>
-              Working closely with local mountain naturalists, stone craftsmen,
-              and monastic hosts across Garhwal, Ladakh, and Spiti, we design
-              slow-paced journeys anchored in stillness rather than checklists.
+              Rather than routing guests through large tour operators, we work
+              side by side with local trail guides, mountain drivers, and
+              family-run homestays who know every valley firsthand.
             </p>
             <p className={styles.copy} data-about-reveal>
-              Every departure begins with a private conversation — tailoring
-              acclimatisation, seasonal windows, and daily cadence to your party
-              alone.
+              From acclimatisation days and seasonal trail conditions to quiet
+              places to stay, each trip begins with a real conversation and
+              adapts around your group.
             </p>
-
-            <div className={styles.metrics} data-about-reveal>
-              {ATELIER_METRICS.map((item) => (
-                <div key={item.label} className={styles.metric}>
-                  <span className={styles.metricValue}>{item.value}</span>
-                  <span className={styles.metricLabel}>{item.label}</span>
-                </div>
-              ))}
-            </div>
 
             <div className={styles.ctaWrap} data-about-reveal>
               <Rounded className={styles.ctaBtn} backgroundColor="#141413">
