@@ -23,14 +23,6 @@ const FOOTER_COLUMNS: { title: string; items: FooterLinkItem[] }[] = [
     ],
   },
   {
-    title: "Regions",
-    items: [
-      { label: "Himachal Pradesh", href: "/gallery/himachal-pradesh" },
-      { label: "Uttarakhand", href: "/gallery/uttarakhand" },
-      { label: "Nepal", href: "/gallery/nepal" },
-    ],
-  },
-  {
     title: "Contact",
     items: [
       {
